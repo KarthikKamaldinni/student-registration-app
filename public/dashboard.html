@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Student Management</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="js/main.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Student Manager</h1>
+        <ul>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="grades.html">Grades</a></li>
+            <li><a href="profile.html">Profile</a></li>
+            <li><a href="#" id="logout-btn">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h2 style="margin-top: 20px;">Welcome, <span id="user-name">Student</span>!</h2>
+        <div class="dashboard-grid">
+            <div class="card stat-card">
+                <h3>My Profile</h3>
+                <p>View and edit your personal details.</p>
+                <a href="profile.html" class="btn" style="margin-top: 10px;">Go to Profile</a>
+            </div>
+            <div class="card stat-card">
+                <h3>Courses</h3>
+                <p>View your enrolled courses.</p>
+                <a href="courses.html" class="btn" style="margin-top: 10px;">View Courses</a>
+            </div>
+            <div class="card stat-card">
+                <h3>Grades</h3>
+                <p>Check your academic performance.</p>
+                <a href="grades.html" class="btn" style="margin-top: 10px;">Check Grades</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        requireAuth();
+        
+        const user = JSON.parse(localStorage.getItem('user'));
+        if (user) {
+            document.getElementById('user-name').textContent = user.name;
+        }
+    </script>
+</body>
+</html>

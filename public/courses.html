@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses - Student Management</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="js/main.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Student Manager</h1>
+        <ul>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="grades.html">Grades</a></li>
+            <li><a href="profile.html">Profile</a></li>
+            <li><a href="#" id="logout-btn">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h2 style="margin: 30px 0;">Available Courses</h2>
+        <div id="alert-box" class="alert"></div>
+        <div id="courses-grid" class="dashboard-grid">
+            <!-- Courses appended here -->
+        </div>
+    </div>
+
+    <script>
+        requireAuth();
+
+        async function loadCourses() {
+            try {
+                const res = await fetch('/api/courses', { headers: getHeaders() });
+                const courses = await res.json();
+                
+                const grid = document.getElementById('courses-grid');
+                grid.innerHTML = '';
+
+                courses.forEach(course => {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.innerHTML = `
+                        <h3>${course.title}</h3>
+                        <p style="color: #666; font-size: 0.9em; margin-bottom: 10px;">${course.code} | ${course.credits} Credits</p>
+                        <p>${course.description}</p>
+                        <button class="btn" style="margin-top: 15px;" onclick="enroll('${course._id}')">Enroll Now</button>
+                    `;
+                    grid.appendChild(card);
+                });
+            } catch (err) {
+                console.error(err);
+                showAlert('Failed to load courses');
+            }
+        }
+
+        async function enroll(courseId) {
+            if (!confirm('Are you sure you want to enroll?')) return;
+
+            try {
+                const res = await fetch('/api/courses/enroll', {
+                    method: 'POST',
+                    headers: getHeaders(),
+                    body: JSON.stringify({ courseId })
+                });
+
+                const data = await res.json();
+
+                if (res.ok) {
+                    showAlert('Successfully enrolled!', 'success');
+                } else {
+                    showAlert(data.message);
+                }
+            } catch (err) {
+                showAlert('Enrollment failed');
+            }
+        }
+
+        loadCourses();
+    </script>
+</body>
+</html>
